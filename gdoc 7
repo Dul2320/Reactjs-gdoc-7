@@ -1,0 +1,22 @@
+import axios from 'axios';
+
+/**
+ * Fungsi untuk memperbarui teks pada item Todo tertentu
+ * @param {number|string} id - ID dari item todo yang ingin diubah
+ * @param {string} newText - Teks baru yang akan disimpan
+ */
+const updateTodoText = async (id, newText) => {
+  const url = `https://api.example.com/todos/${id}`;
+  
+  try {
+    const response = await axios.patch(url, {
+      text: newText // Hanya mengirimkan field yang berubah
+    });
+
+    console.log('Update berhasil:', response.data);
+    return response.data;
+  } catch (error) {
+    console.error('Gagal memperbarui todo:', error.response?.data || error.message);
+    throw error;
+  }
+};
